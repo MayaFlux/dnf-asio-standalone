@@ -1,6 +1,6 @@
-%global tag_version 1-30-2
+%global tag_version 1-38-2
 Name:           asio-standalone
-Version:        1.30.2
+Version:        1.38.2
 Release:        1%{?dist}
 Summary:        Standalone Asio C++ library (no Boost)
 License:        BSL-1.0
@@ -23,30 +23,25 @@ Standalone Asio header-only library without Boost dependency.
 %autosetup -n asio-asio-%{tag_version}
 
 %build
-cd asio
 ./autogen.sh
 %configure --without-boost
 %make_build
 
 %install
-cd asio
 %make_install
-
-mkdir -p %{buildroot}%{_datadir}/pkgconfig
-if [ -f %{buildroot}%{_libdir}/pkgconfig/asio.pc ]; then
-    mv %{buildroot}%{_libdir}/pkgconfig/asio.pc %{buildroot}%{_datadir}/pkgconfig/
-elif [ -f %{buildroot}%{_libdir64}/pkgconfig/asio.pc ]; then
-    mv %{buildroot}%{_libdir64}/pkgconfig/asio.pc %{buildroot}%{_datadir}/pkgconfig/
-fi
 
 rm -rf %{buildroot}%{_datadir}/doc/asio
 
 %files
-%license asio/LICENSE_1_0.txt
+%license LICENSE_1_0.txt
 %{_includedir}/asio.hpp
 %{_includedir}/asio/
 %{_datadir}/pkgconfig/asio.pc
 
 %changelog
-* Sun Mar 22 2026 Your Name <mayafluxcollective@proton.me> - 1.30.2-2
+* Wed Dec 02 2026 Ranjith Hegde <mayafluxcollective@proton.me> - 1.38.2-1
+- Update to 1.38.2, whose archive keeps the sources at its top level
+- Drop the pkgconfig relocation, the file now installs under the datadir
+
+* Sun Mar 22 2026 Ranjith Hegde <mayafluxcollective@proton.me> - 1.30.2-2
 - Initial standalone build for MayaFlux (No-Boost)
